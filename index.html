@@ -1,59 +1,499 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفحتي الشخصية</title>
-  <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      background: linear-gradient(to right, #00c6ff, #0072ff);
-      color: white;
-      text-align: center;
-      padding: 50px;
-    }
-    img {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 4px solid white;
-      margin-bottom: 20px;
-    }
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-    p {
-      font-size: 1.2rem;
-    }
-    .buttons {
-      margin-top: 30px;
-    }
-    .buttons a {
-      display: inline-block;
-      margin: 10px;
-      padding: 10px 20px;
-      background-color: white;
-      color: #0072ff;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-    .buttons a:hover {
-      background-color: #0046a3;
-      color: white;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد الاستقلال المغربي - Morocco Independence Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #c1272d 0%, #006233 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-in;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            animation: slideDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .flag {
+            width: 200px;
+            height: 150px;
+            margin: 30px auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        .flag-red {
+            width: 100%;
+            height: 100%;
+            background: #c1272d;
+            position: relative;
+        }
+
+        .star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+        }
+
+        .star svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #006233;
+            stroke-width: 3;
+        }
+
+        .slides {
+            display: grid;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .slide {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .slide:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide p, .slide ul {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        .slide ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+
+        .slide li {
+            margin-bottom: 15px;
+            padding-right: 30px;
+            position: relative;
+        }
+
+        .slide li:before {
+            content: "★";
+            position: absolute;
+            right: 0;
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #ffd700;
+            color: #c1272d;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 5px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-10px);
+        }
+
+        .timeline-year {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .heroes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .hero-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffd700;
+            transform: scale(1.05);
+        }
+
+        .hero-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 215, 0, 0.9);
+            color: #c1272d;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: #ffd700;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: perspective(400px) rotateY(0deg); }
+            50% { transform: perspective(400px) rotateY(10deg); }
+        }
+
+        .celebration {
+            text-align: center;
+            padding: 40px;
+            font-size: 3rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .slide h2 { font-size: 1.8rem; }
+            .slide p, .slide ul { font-size: 1.1rem; }
+            .heroes { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body>
-  <img src="https://i.imgur.com/1X4C1fJ.png" alt="صورة شخصية" />
-  <h1>مرحبا، أنا محمد!</h1>
-  <p>مبرمج مبتدئ، وأحب إنشاء المواقع وتعلم Python 🐍</p>
+    <div class="container">
+        <header>
+            <h1>🇲🇦 عيد الاستقلال المغربي 🇲🇦</h1>
+            <p class="subtitle">Morocco Independence Day</p>
+            <div class="flag">
+                <div class="flag-red">
+                    <div class="star">
+                        <svg viewBox="0 0 100 100">
+                            <polygon points="50,15 61,40 88,40 67,57 75,82 50,65 25,82 33,57 12,40 39,40" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="date-badge">18 نوفمبر 1956</div>
+        </header>
 
-  <div class="buttons">
-    <a href="https://wa.me/212600000000" target="_blank">واتساب</a>
-    <a href="https://facebook.com/" target="_blank">فيسبوك</a>
-  </div>
+        <div class="slides">
+            <div class="slide">
+                <h2>🎉 ما هو عيد الاستقلال؟</h2>
+                <p>
+                    عيد الاستقلال المغربي هو يوم وطني يحتفل به المغاربة في 18 نوفمبر من كل عام، 
+                    إحياءً لذكرى استقلال المملكة المغربية عن الحماية الفرنسية والإسبانية في عام 1956.
+                    هذا اليوم يمثل نهاية حقبة الاستعمار وبداية عهد جديد من السيادة والحرية.
+                </p>
+            </div>
+
+            <div class="slide">
+                <h2>📜 السياق التاريخي</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1912</div>
+                        <p>توقيع معاهدة فاس - بداية الحماية الفرنسية على المغرب</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1930-1944</div>
+                        <p>نمو الحركة الوطنية المغربية والمقاومة ضد الاستعمار</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1953</div>
+                        <p>نفي السلطان محمد الخامس إلى مدغشقر - نقطة تحول في النضال</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1955</div>
+                        <p>عودة السلطان محمد الخامس من المنفى</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">18 نوفمبر 1956</div>
+                        <p>إعلان استقلال المغرب رسمياً</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>⭐ أبطال الاستقلال</h2>
+                <div class="heroes">
+                    <div class="hero-card">
+                        <div class="hero-name">الملك محمد الخامس</div>
+                        <p>رمز المقاومة والاستقلال، قاد النضال من أجل الحرية</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-name">علال الفاسي</div>
+                        <p>زعيم الحركة الوطنية ومؤسس حزب الاستقلال</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-name">عبد الكريم الخطابي</div>
+                        <p>قائد المقاومة في الريف ضد الاستعمار</p>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hero-name">المهدي بن بركة</div>
+                        <p>سياسي ومناضل من أجل الاستقلال</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h2>🎊 كيف يحتفل المغاربة؟</h2>
+                <ul>
+                    <li>رفع العلم المغربي في جميع أنحاء المملكة</li>
+                    <li>خطابات ملكية وفعاليات رسمية</li>
+                    <li>عروض عسكرية واستعراضات في الشوارع</li>
+                    <li>حفلات موسيقية وفعاليات ثقافية</li>
+                    <li>برامج تلفزيونية وإذاعية خاصة</li>
+                    <li>تزيين المنازل والشوارع بالأعلام والأضواء</li>
+                    <li>لقاءات عائلية واحتفالات شعبية</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h2>💪 أهمية هذا اليوم</h2>
+                <p>
+                    عيد الاستقلال ليس مجرد ذكرى تاريخية، بل هو:
+                </p>
+                <ul>
+                    <li>تذكير بتضحيات الأجداد من أجل الحرية</li>
+                    <li>تعزيز الهوية الوطنية والانتماء للوطن</li>
+                    <li>فرصة للتأمل في إنجازات المغرب منذ الاستقلال</li>
+                    <li>دافع للعمل من أجل مستقبل أفضل للأجيال القادمة</li>
+                    <li>احتفاء بالسيادة والكرامة الوطنية</li>
+                </ul>
+            </div>
+
+            <div class="slide">
+                <h2>🌟 المغرب اليوم</h2>
+                <p>
+                    منذ الاستقلال، حقق المغرب تقدماً كبيراً في مختلف المجالات:
+                </p>
+                <ul>
+                    <li>تطور اقتصادي واجتماعي ملحوظ</li>
+                    <li>بنية تحتية حديثة (قطارات فائقة السرعة، موانئ، مطارات)</li>
+                    <li>نظام تعليمي وصحي متطور</li>
+                    <li>دور إقليمي ودولي مؤثر</li>
+                    <li>تنوع ثقافي وانفتاح على العالم</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="celebration">
+            🎉 عاش المغرب حراً مستقلاً 🎉
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="scrollToTop()">⬆️ الأعلى</button>
+        <button class="nav-btn" onclick="scrollToBottom()">⬇️ الأسفل</button>
+    </div>
+
+    <script>
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToBottom() {
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.slide').forEach(slide => {
+            slide.style.opacity = '0';
+            slide.style.transform = 'translateY(30px)';
+            slide.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(slide);
+        });
+
+        // Fireworks effect on click
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+
+        function createFirework(x, y) {
+            const colors = ['#c1272d', '#006233', '#ffd700'];
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.width = '8px';
+                particle.style.height = '8px';
+                particle.style.borderRadius = '50%';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                document.body.appendChild(particle);
+
+                const angle = (Math.PI * 2 * i) / 12;
+                const velocity = 100;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+
+                const animate = () => {
+                    posX += vx * 0.016;
+                    posY += vy * 0.016;
+                    opacity -= 0.02;
+
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    particle.style.opacity = opacity;
+
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                };
+
+                animate();
+            }
+        }
+    </script>
 </body>
-</html
+</html>
